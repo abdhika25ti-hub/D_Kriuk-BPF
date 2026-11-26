@@ -3,62 +3,44 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Order;
 
 class KasirController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $orders = Order::with('details')
+            ->latest()
+            ->get();
+
+        return view('kasir.index', compact('orders'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+    public function detail($id)
+{
+    $order = Order::with('details')->findOrFail($id);
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    return view('kasir.detail', compact('order'));
 }
+
+public function konfirmasiPembayaran($id)
+{
+    $order = Order::findOrFail($id);
+
+    if ($order->payment_status !== 'Menunggu Pembayaran') {
+        return back()->with('error', 'Pembayaran sudah dikonfirmasi.');
+    }
+
+    $order->update([
+        'payment_status' => 'Lunas',
+        'order_status' => 'Sedang Disiapkan',
+    ]);
+
+    return redirect()
+        ->route('kasir.detail', $id)
+        ->with('success', 'Pembayaran berhasil dikonfirmasi!');
+}
+}
+
+
+
