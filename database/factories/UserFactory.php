@@ -26,11 +26,34 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'username' => fake()->unique()->lexify('user_??????'),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => User::ROLE_KASIR,
+            'is_active' => true,
         ];
+    }
+
+    public function owner(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_OWNER]);
+    }
+
+    public function kasir(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_KASIR]);
+    }
+
+    public function dapur(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_DAPUR]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn () => ['is_active' => false]);
     }
 
     /**

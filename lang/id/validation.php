@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'email' => 'Format :attribute tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'numeric' => ':attribute harus berupa angka.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'unique' => ':attribute sudah dipakai.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'alpha_dash' => ':attribute hanya boleh berisi huruf, angka, strip, dan garis bawah.',
+    'gt' => [
+        'numeric' => ':attribute harus lebih besar dari :value.',
+    ],
+    'min' => [
+        'numeric' => ':attribute minimal :min.',
+        'string' => ':attribute minimal :min karakter.',
+        'array' => ':attribute minimal berisi :min item.',
+    ],
+    'max' => [
+        'numeric' => ':attribute maksimal :max.',
+        'string' => ':attribute maksimal :max karakter.',
+        'array' => ':attribute maksimal berisi :max item.',
+    ],
+    'before_or_equal' => ':attribute tidak boleh melewati :date.',
+
+    'attributes' => [
+        'login' => 'Username atau email',
+        'password' => 'Password',
+        'name' => 'Nama',
+        'username' => 'Username',
+        'email' => 'Email',
+        'role' => 'Role',
+        'category' => 'Kategori',
+        'unit' => 'Satuan',
+        'min_stock' => 'Batas minimum',
+        'stok_awal' => 'Stok awal',
+        'stock_item_id' => 'Barang',
+        'jumlah' => 'Jumlah',
+        'tanggal' => 'Tanggal',
+        'keterangan' => 'Keterangan',
+        'alasan' => 'Alasan',
+        'stok_baru' => 'Stok baru',
+        'customer_name' => 'Nama pelanggan',
+        'payment_method' => 'Metode pembayaran',
+        'items' => 'Item pesanan',
+    ],
+];

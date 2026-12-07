@@ -57,3 +57,52 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+# DKRIUK Fried Chicken Ordering System
+
+Laravel 12 + MySQL. Customer memesan di kiosk (tanpa login), pegawai login sesuai role.
+
+## Menjalankan
+
+```bash
+composer install
+php artisan migrate
+php artisan db:seed        # akun awal + data master stok (aman diulang)
+php artisan serve
+```
+
+Pastikan `.env` memakai `DB_CONNECTION=mysql` dan database `dkriuk` sudah dibuat.
+
+## Akun awal (seeder), ganti password setelah login pertama
+
+| Role  | Username | Password    |
+|-------|----------|-------------|
+| Owner | owner    | owner12345  |
+| Kasir | kasir    | kasir12345  |
+| Dapur | dapur    | dapur12345  |
+
+Login di `/login` (tombol "Login pegawai" di halaman home). Pegawai baru ditambah owner di menu Pegawai.
+
+## Alur utama
+
+1. Dapur mencatat ayam matang (`/dapur/ayam-matang`).
+2. Customer memesan di `/menu`. Pesanan masuk dengan status Menunggu Pembayaran.
+3. Kasir menekan Konfirmasi Pembayaran: status Lunas, stok ayam berkurang satu kali, pesanan Sedang Disiapkan.
+   Jika stok ayam kurang, konfirmasi ditolak dan stok tidak pernah negatif.
+4. Kasir: Pesanan Siap Diambil, lalu Selesaikan Pesanan (tidak mengurangi stok lagi).
+5. Owner memantau penjualan (hanya pesanan Lunas), stok, transaksi, laporan, dan akun pegawai.
+
+## Struktur penting
+
+- `app/Services/StockService.php`: satu-satunya pintu perubahan stok (transaksi DB, kunci baris, tolak stok negatif, tulis riwayat).
+- `app/Services/SalesReport.php`: semua angka penjualan.
+- `app/Http/Middleware/EnsureRole.php`: middleware `role:owner|kasir|dapur`.
+- Tabel baru: `stock_items`, `stock_movements`; kolom baru di `users`, `orders`, `order_details` (migration `2026_12_06_*`).
+
+## Tes
+
+```bash
+php artisan test
+```
